@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<title>DualSense 3D</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101010;color:#ddd;font:11px 'Segoe UI',sans-serif;user-select:none}canvas{display:block;width:100%;height:100%;cursor:grab;outline:none}canvas:active{cursor:grabbing}.tools{position:absolute;right:4px;top:3px;display:flex;gap:5px}button,summary{border:1px solid #333;background:#1a1a1ad9;color:#ccc;border-radius:8px;width:28px;height:27px;display:grid;place-items:center;cursor:pointer;transition:background .16s}button:hover,summary:hover{background:#353535;color:white}button:focus-visible,summary:focus-visible{outline:1px solid #d7f5ae}svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.credit{position:absolute;left:4px;bottom:2px}.credit summary{list-style:none;width:21px;height:21px;border-color:#262626;font-size:10px}.credit[open]{background:#171717f5;border:1px solid #353535;border-radius:9px;padding:8px;max-width:245px}.credit p{line-height:1.6;margin:6px 0 0}.credit a{color:#d7f5ae}.hint{position:absolute;bottom:5px;right:7px;pointer-events:none;color:#555;font-size:9px}.error{display:none;position:absolute;inset:30px;align-content:center;color:#bbb;text-align:center}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head><body>
+<canvas id="scene" aria-label="Drehbares DualSense-3D-Modell. Ziehen zum Drehen, Mausrad zum Zoomen, Doppelklick zum Zurücksetzen." tabindex="0"></canvas>
+<div class="tools"><button id="angle" title="Ansicht wechseln" aria-label="Ansicht wechseln"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 5 8-5M12 12.5V21"/></svg></button><button id="reset" title="Ansicht zurücksetzen" aria-label="Ansicht zurücksetzen"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button></div>
+<details class="credit"><summary aria-label="3D-Modellnachweis" title="3D-Modellnachweis">i</summary><p><a target="_blank" rel="noopener" href="https://sketchfab.com/3d-models/ps5-controller-b7bb9c5102a04cb0b1966c6d02bad7d6">PS5 Controller · Taohid Animation</a><br><a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>Interaktive GLB-Aufbereitung: DualSense Controller / Kollynce, SafaElmali. Beleuchtung und Animationen für TruckSense angepasst.</p></details>
+<div class="hint">Ziehen · Drehen</div><div class="error" id="error"></div>
+<script type="module" src="./scene.js"></script>
+</body></html>

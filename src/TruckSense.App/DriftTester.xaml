@@ -1,0 +1,20 @@
+<UserControl x:Class="TruckSense.App.DriftTester" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:TruckSense.App">
+ <StackPanel>
+  <Border Style="{StaticResource Card}"><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+   <StackPanel><StackPanel Orientation="Horizontal"><local:Symbol Kind="Controller" Width="22" Height="22" Foreground="#D7F5AE" Margin="0,0,10,0"/><TextBlock Text="Stickdrift-Test" FontSize="22" FontWeight="SemiBold"/></StackPanel><TextBlock Text="Controller 8 Sekunden unberührt ablegen." Foreground="#999999" Margin="0,9,0,0"/><TextBlock x:Name="MeasureStatus" Text="1,5 s zum Loslassen, danach 6 s Messung." Foreground="#777777" FontSize="11" Margin="0,6,0,0"/></StackPanel>
+   <Button x:Name="StartButton" Grid.Column="1" Content="Test starten" Click="Start_Click" VerticalAlignment="Center" Padding="22,12"/>
+  </Grid></Border>
+  <ProgressBar x:Name="MeasureProgress" Maximum="100" Height="4" Margin="0,12,0,16"/>
+  <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+   <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="Linker Stick" FontSize="17"/><local:StickPlot x:Name="LeftPlot" Height="210" Margin="0,10,0,14"/><TextBlock x:Name="LeftPattern" Text="Noch nicht gemessen" Foreground="#999999" FontSize="13"/><Grid Margin="0,14,0,0"><TextBlock Text="Totzone" Foreground="#777777" FontSize="11"/><TextBlock x:Name="LeftZone" Text="—" HorizontalAlignment="Right" Foreground="#D7F5AE" FontSize="12"/></Grid><ProgressBar x:Name="LeftZoneBar" Maximum="35" Height="5" Margin="0,8,0,0"/></StackPanel></Border>
+   <Border Grid.Column="2" Style="{StaticResource Card}"><StackPanel><TextBlock Text="Rechter Stick" FontSize="17"/><local:StickPlot x:Name="RightPlot" Height="210" Margin="0,10,0,14"/><TextBlock x:Name="RightPattern" Text="Noch nicht gemessen" Foreground="#999999" FontSize="13"/><Grid Margin="0,14,0,0"><TextBlock Text="Totzone" Foreground="#777777" FontSize="11"/><TextBlock x:Name="RightZone" Text="—" HorizontalAlignment="Right" Foreground="#D7F5AE" FontSize="12"/></Grid><ProgressBar x:Name="RightZoneBar" Maximum="35" Height="5" Margin="0,8,0,0"/></StackPanel></Border>
+  </Grid>
+  <Border Style="{StaticResource Card}" Margin="0,16,0,0"><StackPanel>
+   <CheckBox x:Name="PreviewToggle" Content="Totzone-Vorschau · grün = korrigiert" IsEnabled="False" IsChecked="True"/>
+   <TextBlock Text="Die Vorschau verändert keine Spiel-Eingaben. Für ETS2 wird die passende Achsen-Totzone ins ausgewählte Profil übernommen." Foreground="#888888" FontSize="11" TextWrapping="Wrap" Margin="0,6,0,14"/>
+   <WrapPanel><Button x:Name="ApplyButton" Content="ETS2-Fix übernehmen …" IsEnabled="False" Click="Apply_Click" Margin="0,0,10,0"/><Button x:Name="RestoreButton" Content="Rückgängig" IsEnabled="False" Click="Restore_Click"/></WrapPanel>
+   <TextBlock x:Name="FixStatus" Text="Profiländerungen nur bei beendetem Spiel. Es wird ein Backup erstellt." Foreground="#888888" FontSize="11" TextWrapping="Wrap" Margin="0,12,0,0"/>
+  </StackPanel></Border>
+  <Expander Header="Messdetails &amp; Grenzen" Foreground="#888888" Margin="0,18,0,0"><TextBlock x:Name="Details" Text="Die kurze Ruhemessung erkennt Muster, keine sichere Hardwareursache. Nicht mit berührten Sticks messen. Große Auslenkungen werden nicht automatisch korrigiert. Eine Totzone verdeckt Drift, repariert aber keinen verschlissenen Sensor. Die volle Reichweite und Rückkehr zur Mitte lassen sich damit nicht prüfen." TextWrapping="Wrap" Foreground="#888888" FontSize="12" Margin="0,12,0,0"/></Expander>
+ </StackPanel>
+</UserControl>

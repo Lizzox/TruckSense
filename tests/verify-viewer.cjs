@@ -1,0 +1,34 @@
+const fs=require('node:fs');
+const path=require('node:path');
+const assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'../src/TruckSense.App/Viewer');
+const b=fs.readFileSync(path.join(root,'dualsense.glb'));
+assert.equal(b.readUInt32LE(0),0x46546c67,'GLB signature');
+assert.equal(b.readUInt32LE(4),2,'glTF version 2');
+assert.equal(b.readUInt32LE(8),b.length,'GLB byte length');
+const jsonLength=b.readUInt32LE(12);
+assert.equal(b.readUInt32LE(16),0x4e4f534a,'JSON chunk type');
+const j=JSON.parse(b.subarray(20,20+jsonLength).toString());
+const binHeader=20+jsonLength,binLength=b.readUInt32LE(binHeader);
+assert.equal(b.readUInt32LE(binHeader+4),0x004e4942,'Binary chunk type');
+assert.ok(binHeader+8+binLength<=b.length,'Binary payload is present');
+for(const view of j.bufferViews)assert.ok((view.byteOffset||0)+view.byteLength<=binLength,'Buffer view within GLB');
+for(const image of j.images)assert.ok(Number.isInteger(image.bufferView)&&!image.uri,'All model textures are embedded');
+const controls=new Set(j.nodes.map(n=>n.extras?.control).filter(Boolean));
+for(const name of ['left-stick','right-stick','l2','r2','l1','r1','cross','circle','square','triangle','up','down','left','right','touchpad'])assert.ok(controls.has(name),'Real mesh for '+name);
+let triangles=0;
+for(const mesh of j.meshes)for(const primitive of mesh.primitives){
+ const position=j.accessors[primitive.attributes.POSITION];
+ assert.ok(position.type==='VEC3'&&position.count>0,'Position buffer');
+ const normal=j.accessors[primitive.attributes.NORMAL];assert.equal(normal.count,position.count,'Normals match vertices');
+ const indices=j.accessors[primitive.indices];assert.equal(indices.count%3,0,'Complete triangles');triangles+=indices.count/3;
+}
+assert.ok(triangles>10000,'Genuine detailed triangle mesh');
+for(const file of ['index.html','scene.js','vendor/three/three.module.min.js','vendor/three/three.core.min.js','vendor/three/addons/loaders/GLTFLoader.js','vendor/three/addons/utils/BufferGeometryUtils.js','vendor/three/addons/environments/RoomEnvironment.js','vendor/three/LICENSE'])assert.ok(fs.statSync(path.join(root,file)).size>0,'Local renderer resource: '+file);
+assert.ok(fs.existsSync(path.resolve(__dirname,'../licenses/DualSense-Model-ATTRIBUTION.md')),'Redistribution attribution');
+const png=fs.readFileSync(path.resolve(root,'../Assets/dualsense-static.png'));
+assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a','Fixed view is a valid PNG');
+assert.ok(png.readUInt32BE(16)>=800&&png.readUInt32BE(20)>=480,'Fixed view has enough detail for high-DPI display');
+assert.ok(png.length<1024*1024,'Static view stays under 1 MiB');
+console.log(`PASS: glTF 2.0 · ${j.meshes.length} meshes · ${triangles} triangles · ${j.images.length} embedded textures · ${controls.size} controls`);
+console.log(`PASS: fixed model view · ${png.readUInt32BE(16)}x${png.readUInt32BE(20)} · ${png.length} bytes`);
